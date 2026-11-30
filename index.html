@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a0f2e" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="Chroma Chisel: chip pixel art away from the outside in. Pick the right chisels, keep your slots free, and fill your gallery." />
+    <title>Chroma Chisel</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas id="ambient" aria-hidden="true"></canvas>
+
+    <main id="app">
+      <!-- ───────────── Home ───────────── -->
+      <section id="home" class="screen active" aria-label="Home">
+        <header class="topbar">
+          <button class="icon-btn" id="btn-settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          </button>
+          <button class="pill coins" data-coin-pill aria-label="Coins — open shop"><span class="coin-ico"></span><span class="coin-val">0</span><span class="pill-plus">+</span></button>
+        </header>
+
+        <div class="hero">
+          <div class="mosaic" id="logo-mosaic" aria-hidden="true"></div>
+          <h1 class="logo"><span>CHROMA</span><span>CHISEL</span></h1>
+          <p class="tagline">Chip the colour, reveal the art</p>
+        </div>
+
+        <div class="home-card glass">
+          <div class="next-frame"><canvas id="home-next" width="96" height="96" aria-label="Silhouette of the next artwork"></canvas></div>
+          <div class="home-info">
+            <div class="col-line"><span id="home-col">Sweet Treats</span></div>
+            <div class="col-sub">Collection <span id="home-col-num">1</span> · <span id="home-col-done">0</span>/10 painted</div>
+            <div class="col-progress"><div id="home-col-bar"></div></div>
+            <div class="home-stats"><span><b id="home-stars">0</b> ★</span><span><b id="home-gallery">0</b> artworks</span></div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-xl" id="btn-play">
+          <span class="play-label">Play</span>
+          <span class="play-level">Level <b id="home-level">1</b></span>
+        </button>
+
+        <div class="home-row">
+          <button class="tool" id="btn-gallery">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.6"/></svg>
+            <span>Gallery</span>
+          </button>
+          <button class="tool" id="btn-daily">
+            <span class="emoji">🎁</span><span>Daily Gift</span><i class="dot" id="daily-dot"></i>
+          </button>
+          <button class="tool" id="btn-noads"><span class="emoji">✨</span><span>Remove Ads</span></button>
+        </div>
+      </section>
+
+      <!-- ───────────── Gallery ───────────── -->
+      <section id="gallery" class="screen" aria-label="Gallery">
+        <header class="topbar">
+          <button class="icon-btn" id="btn-gallery-back" aria-label="Back">
+            <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <div class="level-title">
+            <div class="lt-level">Gallery</div>
+            <div class="lt-world"><span id="gal-total">0</span> artworks · <span id="gal-stars">0</span> ★</div>
+          </div>
+          <button class="pill coins" data-coin-pill aria-label="Coins — open shop"><span class="coin-ico"></span><span class="coin-val">0</span><span class="pill-plus">+</span></button>
+        </header>
+
+        <div class="gal-head">
+          <button class="icon-btn" id="gal-prev" aria-label="Previous collection">
+            <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <div class="gal-name">
+            <div id="gal-col">Sweet Treats</div>
+            <div class="gal-sub">Collection <span id="gal-col-num">1</span> · <span id="gal-col-stars">0/30</span> ★</div>
+          </div>
+          <button class="icon-btn" id="gal-next" aria-label="Next collection">
+            <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="gal-wall">
+          <div class="gal-grid" id="gal-grid" role="list"></div>
+        </div>
+
+        <div class="gal-footer glass">
+          <p id="gal-hint">Tap a finished artwork to admire it or replay it.</p>
+          <button class="btn btn-primary" id="gal-play">Continue · Level 1</button>
+        </div>
+      </section>
+
+      <!-- ───────────── Game ───────────── -->
+      <section id="game" class="screen" aria-label="Game">
+        <header class="topbar">
+          <button class="icon-btn" id="btn-back" aria-label="Back to menu">
+            <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <div class="level-title" id="g-title" role="button" tabindex="0" aria-label="Open gallery">
+            <div class="lt-level">Level <b id="g-level">1</b></div>
+            <div class="lt-world" id="g-sub">Heart</div>
+          </div>
+          <button class="pill coins" data-coin-pill aria-label="Coins — open shop"><span class="coin-ico"></span><span class="coin-val">0</span><span class="pill-plus">+</span></button>
+        </header>
+
+        <div class="status-row">
+          <div class="pill progress-pill"><span class="paint-ico"></span><b id="g-progress">0%</b><span class="wide-only">chiseled</span></div>
+          <div class="pill stars-pill" id="g-stars-pill" aria-label="Stars at stake"><span class="live-stars" id="live-stars"><i></i><i></i><i></i></span></div>
+          <div class="pill slots-pill" id="g-slots-pill"><span class="slot-ico"></span><b id="g-slots">0/0</b><span class="wide-only">slots</span></div>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="stage" aria-label="Picture, chisel slots and chisel lanes"></canvas>
+          <div class="intro-toast" id="intro-toast" hidden></div>
+        </div>
+
+        <footer class="toolbar">
+          <button class="tool" id="btn-restart" aria-label="Restart level">
+            <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>
+            <span>Restart</span>
+          </button>
+          <button class="tool tool-hint" id="btn-hint" aria-label="Hint">
+            <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg>
+            <span>Hint</span>
+            <b class="badge" id="hint-count">3</b>
+          </button>
+          <button class="tool" id="btn-skip" aria-label="Skip level">
+            <svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7M13 5l7 7-7 7"/></svg>
+            <span>Skip</span>
+          </button>
+        </footer>
+      </section>
+    </main>
+
+    <!-- ───────────── Modals ───────────── -->
+    <div class="modal" id="m-win" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <div class="win-burst" aria-hidden="true"></div>
+        <h2 id="win-title">Masterpiece!</h2>
+        <div class="art-frame"><canvas id="win-art" width="160" height="160"></canvas></div>
+        <p class="art-name" id="win-name">Heart</p>
+        <div class="big-stars" id="win-stars"><i></i><i></i><i></i></div>
+        <p class="best-line" id="win-best" hidden></p>
+        <div class="reward-row" id="win-reward"><span class="coin-ico"></span> +<b id="win-coins">0</b></div>
+        <button class="btn btn-reward" id="win-double"><span class="ad-badge">AD</span> Double coins</button>
+        <button class="btn btn-primary" id="win-next">Next artwork</button>
+        <div class="win-row">
+          <button class="btn btn-ghost" id="win-retry">↻ Replay</button>
+          <button class="btn btn-ghost" id="win-gallery">▦ Gallery</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="m-stuck" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <div class="stuck-ico" aria-hidden="true"></div>
+        <h2>Out of room!</h2>
+        <p class="sub">Every slot is full and none of those chisels can reach its colour. <b id="stuck-pct">0%</b> chiseled. Open one more slot to keep going.</p>
+        <button class="btn btn-reward" id="stuck-ad"><span class="ad-badge">AD</span> +1 slot free</button>
+        <button class="btn btn-glass" id="stuck-coins">+1 slot · <span class="coin-ico"></span> <span class="slot-cost">80</span></button>
+        <p class="fine">Extra slots cost a star on this level.</p>
+        <button class="btn btn-ghost" id="stuck-retry">Restart level</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-unlock" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>Unlock a slot?</h2>
+        <p class="sub">One more chisel can run at the same time. Handy when lots of colours are buried.</p>
+        <button class="btn btn-reward" id="unlock-ad"><span class="ad-badge">AD</span> Unlock free</button>
+        <button class="btn btn-glass" id="unlock-coins">Unlock · <span class="coin-ico"></span> <span class="slot-cost">80</span></button>
+        <p class="fine">Extra slots cost a star on this level.</p>
+        <button class="btn btn-ghost" data-close>Not now</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-shop" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2 id="shop-title">Shop</h2>
+        <p class="sub" id="shop-sub">A hint lights up the chisel to play next.</p>
+        <div class="shop-have"><span class="bulb">💡</span> <b id="shop-hints">0</b> hints · <span class="coin-ico"></span> <b id="shop-coins">0</b></div>
+        <div class="pack-grid" id="shop-packs"></div>
+        <button class="btn btn-reward" id="shop-ad"><span class="ad-badge">AD</span> +1 hint free</button>
+        <button class="btn btn-ghost" data-close>Done</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-skip" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>Skip this artwork?</h2>
+        <p class="sub">Watch a short video to jump ahead. Skipped artworks earn no stars and stay unpainted in your gallery until you come back.</p>
+        <button class="btn btn-reward" id="skip-ad"><span class="ad-badge">AD</span> Skip level</button>
+        <button class="btn btn-ghost" data-close>Keep trying</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-art" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2 id="art-title">Heart</h2>
+        <p class="sub" id="art-sub">Level 1 · Sweet Treats</p>
+        <div class="art-frame big"><canvas id="art-canvas" width="220" height="220"></canvas></div>
+        <div class="big-stars small" id="art-stars"><i></i><i></i><i></i></div>
+        <button class="btn btn-primary" id="art-play">Replay</button>
+        <button class="btn btn-ghost" data-close>Close</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-daily" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>Daily Gift</h2>
+        <p class="sub">Come back every day to grow your streak.</p>
+        <div class="daily-grid" id="daily-grid"></div>
+        <button class="btn btn-reward" id="daily-double"><span class="ad-badge">AD</span> Claim ×2</button>
+        <button class="btn btn-primary" id="daily-claim">Claim</button>
+        <button class="btn btn-ghost" data-close>Close</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-settings" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>Settings</h2>
+        <label class="toggle"><span>Sound</span><input type="checkbox" id="set-sound" /><i></i></label>
+        <label class="toggle"><span>Haptics</span><input type="checkbox" id="set-haptics" /><i></i></label>
+        <label class="toggle"><span>Colour symbols</span><input type="checkbox" id="set-symbols" /><i></i></label>
+        <button class="btn btn-glass" id="set-noads">Remove Ads</button>
+        <button class="btn btn-glass" id="set-restore">Restore purchases</button>
+        <button class="btn btn-glass" id="set-privacy" hidden>Privacy options</button>
+        <button class="btn btn-ghost danger" id="set-reset">Reset progress</button>
+        <p class="fine" id="set-version"></p>
+        <button class="btn btn-ghost" data-close>Done</button>
+      </div>
+    </div>
+
+    <div class="modal" id="m-noads" role="dialog" aria-modal="true" hidden>
+      <div class="sheet glass">
+        <h2>Remove Ads</h2>
+        <p class="sub">No more banners or interstitials, forever. Optional reward videos stay available whenever you want a free slot or hint.</p>
+        <button class="btn btn-primary" id="noads-buy">Remove Ads · <span id="noads-price">$2.99</span></button>
+        <button class="btn btn-ghost" data-close>Maybe later</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

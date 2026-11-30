@@ -1,0 +1,27 @@
+{
+  "appId": "com.yourstudio.chromachisel",
+  "appName": "Chroma Chisel",
+  "webDir": "dist",
+  "backgroundColor": "#1a0f2e",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#1a0f2e"
+  },
+  "android": {
+    "backgroundColor": "#1a0f2e"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "launchAutoHide": false,
+      "backgroundColor": "#1a0f2e",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "overlaysWebView": true,
+      "backgroundColor": "#00000000"
+    }
+  }
+}
