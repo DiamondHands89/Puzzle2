@@ -856,7 +856,7 @@ function bindUi() {
 boot();
 
 // Dev-only hook for automated play-testing (stripped from production builds).
-if (import.meta.env.DEV) {
+if (import.meta.env?.DEV) {
   window.__chisel = {
     get level() { return level; }, get sim() { return sim; }, stage, Save, ads,
     startLevel, handleLane, refreshHud, refreshHome, refreshCoins, refreshHintCount, openGallery, showScreen,

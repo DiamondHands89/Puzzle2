@@ -8,8 +8,23 @@
     <meta name="format-detection" content="telephone=no" />
     <meta name="description" content="Chroma Chisel: chip pixel art away from the outside in. Pick the right chisels, keep your slots free, and fill your gallery." />
     <title>Chroma Chisel</title>
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="icon" href="./public/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <!-- Lets the game run straight from the source files (GitHub Pages from
+         main, no build). Vite builds bundle the real plugins and ignore this. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@capacitor/core": "./src/web/capacitor-shim.js",
+          "@capacitor/app": "./src/web/capacitor-shim.js",
+          "@capacitor/haptics": "./src/web/capacitor-shim.js",
+          "@capacitor/preferences": "./src/web/capacitor-shim.js",
+          "@capacitor/splash-screen": "./src/web/capacitor-shim.js",
+          "@capacitor/status-bar": "./src/web/capacitor-shim.js",
+          "@capacitor-community/admob": "./src/web/capacitor-shim.js"
+        }
+      }
+    </script>
   </head>
   <body>
     <canvas id="ambient" aria-hidden="true"></canvas>
@@ -245,6 +260,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>

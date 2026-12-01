@@ -91,11 +91,15 @@ npm run build      # production web bundle → dist/
 
 ## Play on the web (GitHub Pages)
 
-`.github/workflows/pages.yml` runs the tests, builds the site, and publishes `dist/` on every push to `main`.
+The game runs straight from the source files, with no build step, so GitHub Pages can serve the repo as it is:
 
-**One-time setup:** go to repo **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. Don't use "Deploy from a branch". That option serves the raw source files, and the page then loads without its CSS or JavaScript, because the source must be built by Vite first. The site then lives at `https://diamondhands89.github.io/Puzzle2/`, which is the address the Diamond Hub links to.
+**Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `(root)`.**
 
-On the web build, ads are simulated and clearly labelled, and purchases are simulated too.
+The site lives at `https://diamondhands89.github.io/Puzzle2/`, which is the address the Diamond Hub links to.
+
+How that works: `index.html` uses relative paths, and an import map points the `@capacitor/...` imports at small web stand-ins in `src/web/capacitor-shim.js`. Vite builds (`npm run build`, and the native apps) ignore the import map and bundle the real plugins. Keep new imports relative (`./x.js`), and add any new npm package to the import map or the raw site will break.
+
+On the web, ads are simulated and clearly labelled, and purchases are simulated too. `.github/workflows/ci.yml` runs the tests and a production build on every push.
 
 ## Ship to the stores
 
