@@ -20,7 +20,9 @@ import { COLLECTIONS } from './art.js';
 
 export const LEVELS_PER_COLLECTION = 10;
 export const MIN_SLOTS = 3;
-export const MAX_LEVEL_SLOTS = 7;
+// The most slots a level ever opens for free. Anything beyond comes from a
+// rewarded ad or coins (the extra-slot rescue).
+export const MAX_LEVEL_SLOTS = 4;
 /** Sockets drawn on the shelf: open slots plus padlocked ones. */
 export const shelfSize = (open) => Math.min(8, Math.max(open + 1, 4));
 
@@ -96,10 +98,10 @@ export function levelConfig(level) {
   // Open slots are the fewest that let a careless player (solver.js
   // runCasual) clear the level this often. Everyone can do better by
   // planning; the rest is what the extra-slot rescue is for.
-  let target = level <= 5 ? 1 : level <= 15 ? 0.85 : smooth(level, 0.75, 0.42, 250);
-  if (boss) target -= 0.2;
+  let target = level <= 3 ? 1 : level <= 10 ? 0.6 : smooth(level, 0.45, 0.25, 250);
+  if (boss) target -= 0.15;
   else if (piece.kind === 'pattern') target -= 0.05;
-  const minSlots = level <= 15 ? MIN_SLOTS : 2;
+  const minSlots = level <= 10 ? MIN_SLOTS : 2;
   return { level, piece, boss, res, lanes, cmin, cmax, jitter, target, minSlots };
 }
 

@@ -110,7 +110,7 @@ test('every level can be cleared with its open slots (1–300 and a late sample)
     const total = lv.cells.reduce((n, c) => n + (c >= 0), 0);
     const chiseled = lv.lanes.flat().reduce((n, c) => n + c.count, 0);
     assert.equal(chiseled, total, `level ${L}: chisels cover every pixel exactly`);
-    assert.ok(lv.slots >= 2 && lv.slots <= 7, `level ${L}: ${lv.slots} slots`);
+    assert.ok(lv.slots >= 2 && lv.slots <= 4, `level ${L}: ${lv.slots} free slots (never more than 4)`);
     assert.ok(shelfSize(lv.slots) > lv.slots, 'shelf always shows a locked socket');
     assert.ok(runOrder(new Sim(lv), lv.order), `level ${L} is clearable`);
   }

@@ -16,7 +16,7 @@ Players can also tap a padlock mid-level to open a slot before they're stuck, wi
 
 Why this converts: the player is mid-picture, can see the next colour they need, and one slot is visibly locked right next to their full ones. Loss aversion at its strongest, with a single clear ask.
 
-How often it happens is set per level by the generator (`js/core/generator.js`): it simulates a careless player (`runCasual` in `js/core/solver.js`) and opens the fewest slots that let that player clear the level about as often as `target` in `js/core/difficulty.js` asks. Early levels are generous (85–100%). The target eases down to about 45% far in, and boss levels are 20 points lower. A planning player does much better than the careless one, so real fail rates sit well below these numbers.
+How often it happens is set per level by the generator (`js/core/generator.js`): it simulates a careless player (`runCasual` in `js/core/solver.js`) and opens the fewest slots that let that player clear the level about as often as `target` in `js/core/difficulty.js` asks. No level opens more than 4 slots for free (`MAX_LEVEL_SLOTS`): every slot beyond that is an ad or a purchase. Levels 1–3 are a gentle start. The target is 60% for levels 4–10 and eases from 45% down to about 25% after that, with boss levels 15 points lower. Tapping at random clears only about half of levels 1–60. A planning player does much better than the careless one, so real fail rates sit well below these numbers.
 
 ## Other rewarded moments
 
