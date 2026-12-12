@@ -394,9 +394,9 @@ function refreshHud() {
 let introTimer = 0;
 function showIntro(L) {
   const intros = {
-    1: 'Tap a chisel to send it to a slot.<br>It chips its <b>own colour</b> from the outside in.',
-    2: 'Only pixels touching the <b>outside</b> can be chipped. Darker ones are still buried.',
-    4: 'Three lanes now. Pick chisels whose colour is <b>on the edge</b>.',
+    1: 'Tap a chisel to send it to a slot.<br>It fires <b>straight up</b> and chips its <b>own colour</b>.',
+    2: 'Chisels only hit the <b>lowest pixel</b> in each column. Darker pixels have something below them.',
+    4: 'Three lanes now. Pick chisels whose colour is <b>at the bottom</b> of a column.',
     16: 'Fewer open slots from here: <b>plan your picks</b>. Tap a 🔒 slot if you need more room.',
   };
   let html = null;
@@ -443,7 +443,7 @@ function handleLane(l) {
     sfx.stall();
     if (!Save.data.seen.stallTip && level.level > 1) {
       Save.update((d) => { d.seen.stallTip = true; });
-      toast(`${COLORS[level.keys[sim.chColor[id]]].name} is buried for now. That chisel waits in its slot until it can reach it.`, 3600);
+      toast(`${COLORS[level.keys[sim.chColor[id]]].name} is blocked for now: something is below it. That chisel waits in its slot until it has a clear shot.`, 3600);
     }
   }
   if (tutorial) {
@@ -459,7 +459,7 @@ function handleSlot(s) {
   const id = sim.slots[s];
   if (id < 0) return;
   const name = COLORS[level.keys[sim.chColor[id]]].name;
-  if (!sim.canWork(id)) toast(`Waiting for ${name} pixels to reach the edge`);
+  if (!sim.canWork(id)) toast(`Waiting for ${name} pixels to get a clear shot from below`);
   else toast(`${name}: ${sim.chLeft[id]} to go`);
 }
 

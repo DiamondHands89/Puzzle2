@@ -2,8 +2,8 @@
 // player. Every level is proven clearable by simulation before it's played.
 //
 //  1. Rasterise the level's picture (art.js / patterns.js) at its resolution.
-//  2. Work out each pixel's depth: how many pixels must go before it touches
-//     the outside (0-1 BFS: empty cells are free, pixels cost 1).
+//  2. Work out each pixel's depth: how many pixels stand below it in its
+//     column (chisels fire straight up from the slots under the picture).
 //  3. Cut each colour's pixels, shallowest first, into chisels of a few to a
 //     few dozen pixels.
 //  4. Put the chisels in peel order (with a little level-dependent jitter)
@@ -46,35 +46,18 @@ export function pictureFor(level, res = levelConfig(level).res) {
   return pic;
 }
 
-/** Depth of every pixel (0 for empty cells), row-major w×h. */
+/**
+ * Depth of every pixel (0 for empty cells), row-major w×h: how many pixels
+ * stand in its column from the bottom edge up to and including itself. The
+ * chisels fire straight up, so a pixel can only be reached once every pixel
+ * below it is gone.
+ */
 export function peelDepth(w, h, cells) {
-  const pw = w + 2, n = pw * (h + 2);
-  const filled = (p) => {
-    const x = (p % pw) - 1, y = ((p / pw) | 0) - 1;
-    return x >= 0 && y >= 0 && x < w && y < h && cells[y * w + x] >= 0;
-  };
-  const dist = new Int32Array(n).fill(1 << 30);
-  const deque = new Int32Array(n * 4);
-  let head = n * 2, tail = n * 2;
-  for (let p = 0; p < n; p++) {
-    const x = p % pw, y = (p / pw) | 0;
-    if (x === 0 || y === 0 || x === pw - 1 || y === h + 1) { dist[p] = 0; deque[tail++] = p; }
-  }
-  while (head < tail) {
-    const p = deque[head++];
-    for (const q of [p - 1, p + 1, p - pw, p + pw]) {
-      if (q < 0 || q >= n) continue;
-      const cost = filled(q) ? 1 : 0;
-      const d = dist[p] + cost;
-      if (d < dist[q]) {
-        dist[q] = d;
-        if (cost) deque[tail++] = q;
-        else deque[--head] = q;
-      }
-    }
-  }
   const out = new Uint16Array(w * h);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (cells[y * w + x] >= 0) out[y * w + x] = dist[(y + 1) * pw + x + 1];
+  for (let x = 0; x < w; x++) {
+    let d = 0;
+    for (let y = h - 1; y >= 0; y--) if (cells[y * w + x] >= 0) out[y * w + x] = ++d;
+  }
   return out;
 }
 

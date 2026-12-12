@@ -9,7 +9,9 @@ import { COLORS } from '../js/core/palette.js';
 import { mulberry32 } from '../js/core/rng.js';
 
 // A 5×5 ring of colour 0 around a centre pixel of colour 1, with an empty
-// pocket between them: the centre is sealed in until the ring is broken.
+// gap between them. Chisels fire straight up from below the picture, so the
+// centre is only in the line of fire once the ring pixel below it is gone,
+// and the ring's sides and top wait for the cells under them too.
 //   0 0 0 0 0
 //   0 . . . 0
 //   0 . 1 . 0
@@ -24,13 +26,15 @@ function ringLevel(lanes, slots = 2) {
   return new Sim({ w, h, cells, depth: peelDepth(w, h, cells), lanes, slots });
 }
 
-test('only pixels touching the outside are exposed', () => {
+test('only the lowest pixel in each column is in the line of fire', () => {
   const sim = ringLevel([[{ color: 0, count: 16 }], [{ color: 1, count: 1 }]]);
-  assert.equal(sim.exp[0].length, 16);
-  assert.equal(sim.exp[1].length, 0, 'centre sits in a sealed pocket');
+  assert.equal(sim.exp[0].length, 5, 'the bottom row');
+  assert.equal(sim.exp[1].length, 0, 'the centre is shielded by the ring below it');
+  const sides = new Sim({ w: 3, h: 1, cells: [0, 1, 0], depth: peelDepth(3, 1, [0, 1, 0]), lanes: [[{ color: 0, count: 2 }, { color: 1, count: 1 }]], slots: 1 });
+  assert.equal(sides.exp[1].length, 1, 'open sides or top do not matter, only what is below');
 });
 
-test('breaking the ring opens the pocket', () => {
+test('a pixel opens up once everything below it is gone', () => {
   const sim = ringLevel([[{ color: 0, count: 16 }], [{ color: 1, count: 1 }]]);
   sim.deploy(1); // the centre's chisel: nothing to reach yet
   assert.equal(sim.working, false);
@@ -40,11 +44,12 @@ test('breaking the ring opens the pocket', () => {
     const ev = sim.tick();
     assert.equal(ev.length, 1);
     assert.equal(ev[0].color, 0);
-    assert.ok(++ticks <= 3, 'a corner or two, then an edge pixel opens the pocket');
+    assert.ok(++ticks <= 5, 'the bottom row goes first');
   }
+  const { x } = sim.xy(sim.exp[1][0]);
+  assert.equal(x, 2);
   const ev2 = sim.tick();
-  assert.equal(ev2.length, 2, 'both chisels work now');
-  assert.ok(ev2.some((e) => e.color === 1 && e.done));
+  assert.ok(ev2.some((e) => e.color === 1 && e.done), 'the centre chisel fires once its column is clear');
 });
 
 test('stuck when every slot is full and nothing can reach its colour', () => {
@@ -68,10 +73,10 @@ test('a chisel frees its slot when its count runs out', () => {
   assert.equal(sim.freeSlot(), 0);
 });
 
-test('peel depth counts pixels between a pixel and the outside', () => {
-  const cells = [0, 0, 0, 0, 1, 0, 0, 0, 0];
+test('peel depth counts the pixels standing below in the column', () => {
+  const cells = [0, -1, 0, 0, 1, 0, 0, 0, -1];
   const d = peelDepth(3, 3, cells);
-  assert.deepEqual([...d], [1, 1, 1, 1, 2, 1, 1, 1, 1]);
+  assert.deepEqual([...d], [3, 0, 2, 2, 2, 1, 1, 1, 0]);
 });
 
 test('every artwork uses only palette colours and fits on screen', () => {

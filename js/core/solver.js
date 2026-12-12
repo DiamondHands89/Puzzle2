@@ -44,7 +44,7 @@ export function runOrder(sim, order, { patient = true } = {}) {
   return false;
 }
 
-/** How deep (from the outside) the shallowest remaining pixel of colour c is. */
+/** How deep (pixels below it in its column) the shallowest remaining pixel of colour c is. */
 function shallowest(sim, c) {
   let best = Infinity;
   for (let p = 0; p < sim.n; p++) if (sim.cell[p] === c && sim.depth[p] < best) best = sim.depth[p];

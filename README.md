@@ -14,7 +14,7 @@ A relaxing pixel-art colouring puzzle for the **web, iOS and Android**. It's pla
 Every level is a framed picture made of coloured pixels. Below it sits a shelf of **slots**, and below that, **lanes** of chisels. Each chisel has a colour and a number.
 
 - **Tap the front chisel of a lane** to send it into a free slot.
-- A chisel in a slot **chips away pixels of its own colour**, one at a time, counting down. It can only reach pixels that **touch the outside**: the space around the picture, plus any empty pocket a chisel has already broken into. Pixels still buried inside are drawn darker.
+- A chisel in a slot **chips away pixels of its own colour**, one at a time, counting down. Chisels fire **straight up** from the slots under the picture, so a pixel can only be hit when **nothing is left below it in its column**. Being open at the side or the top doesn't help. Blocked pixels are drawn darker.
 - Several chisels **run at the same time**, one per slot. When a chisel's count reaches zero it pops out and frees its slot.
 - **Clear every pixel** to finish the artwork. It repaints itself in a sweep and goes up in your gallery.
 - **Out of room:** if every open slot is full and none of those chisels can reach a pixel of its colour, you're stuck. A rewarded ad (or coins) unlocks **one more slot** so you can keep going. Each extra slot costs a star on that level.
@@ -62,7 +62,7 @@ js/               plain ES modules, loaded straight by the browser
   main.js           screens and game flow
   config.js       ★ ad unit IDs, ad frequency, economy, IAP ids, game speed
   core/           pure game logic (unit-tested, no DOM)
-    sim.js          the game: exposure from the outside, slots, lanes, ticks, stuck
+    sim.js          the game: line of fire from below, slots, lanes, ticks, stuck
     generator.js    picture → chisels → lanes, proven clearable by simulation
     solver.js       automatic players: the plan, a no-plan player, a careless one, hints
     difficulty.js   collections, endless difficulty curve, stars, coins

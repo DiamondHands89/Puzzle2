@@ -337,7 +337,8 @@ export class Stage {
       const sock = this.sockets[e.slot];
       const hex = this.colors[e.color].hex;
       this.particles.push({ x0: sx, y0: sy, x1: sock.x, y1: sock.y, t0: now, dur: 330 + Math.random() * 90, size: board.tile, hex, slot: e.slot, spin: (Math.random() - 0.5) * 6, bend: (Math.random() - 0.5) * 60 });
-      this.beams.push({ x0: sock.x, y0: sock.y - sock.r * 0.6, x1: sx, y1: sy, t0: now, hex });
+      // The shot: from the chisel to the foot of the pixel's column, then straight up.
+      this.beams.push({ x0: sock.x, y0: sock.y - sock.r * 0.6, xm: sx, ym: board.y + board.h + board.frame * 0.5, x1: sx, y1: sy, t0: now, hex });
       this.sparks.push(...this.burst(sx, sy, hex, 3, board.tile * 0.25));
       if (e.done) {
         this.leaving.push({ id: e.id, slot: e.slot, t0: now + 300, hex });
@@ -560,7 +561,9 @@ export class Stage {
       g.lineWidth = 3;
       g.beginPath();
       g.moveTo(b.x0, b.y0);
+      g.lineTo(b.xm, b.ym);
       g.lineTo(b.x1, b.y1);
+      g.lineJoin = 'round';
       g.stroke();
       g.strokeStyle = `rgba(255,255,255,${0.6 * a})`;
       g.lineWidth = 1;

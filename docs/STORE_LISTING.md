@@ -4,13 +4,13 @@
 
 - **App name:** Chroma Chisel: Pixel Art Puzzle
 - **Subtitle (iOS, 30 chars):** Chip colours, reveal the art
-- **Short description (Play, 80 chars):** Chip pixel art from the outside in. Pick the right chisels and fill your gallery.
+- **Short description (Play, 80 chars):** Chip pixel art from the bottom up. Pick the right chisels and fill your gallery.
 
 ## Description
 
 > Every picture is a puzzle.
 >
-> Chroma Chisel is a relaxing pixel-art puzzle. Each level is a framed picture made of glossy colour pixels. Send chisels from your lanes into the slots, and each one chips away its own colour, but only where the picture touches the outside. Pick the right colour at the right time, keep your slots from filling up, and watch the artwork lift off the canvas, pixel by pixel.
+> Chroma Chisel is a relaxing pixel-art puzzle. Each level is a framed picture made of glossy colour pixels. Send chisels from your lanes into the slots, and each one fires straight up and chips away its own colour, but only where nothing stands below it. Pick the right colour at the right time, keep your slots from filling up, and watch the artwork lift off the canvas, pixel by pixel.
 >
 > ✦ EASY TO START, SATISFYING TO MASTER: tap a chisel, watch it carve
 > ✦ HUNDREDS OF PICTURES: strawberries, octopuses, rockets, crowns, mandalas and endless generated patchworks, rose windows and landscapes

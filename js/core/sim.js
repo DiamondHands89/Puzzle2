@@ -1,9 +1,10 @@
 // The game itself, with no DOM: a pixel picture, lanes of chisels waiting to
 // be used, and a few slots where chisels run at the same time.
 //
-//  • A pixel is EXPOSED when it touches the outside: the area beyond the
-//    picture's edge plus every empty cell connected to it. Empty pockets
-//    sealed inside the picture don't count until a chisel breaks into them.
+//  • The chisels sit in slots below the picture and fire straight up. A pixel
+//    is EXPOSED (in the line of fire) only when nothing is left below it in
+//    its column: one pixel per column at a time, the lowest one standing.
+//    Being open at the side or the top doesn't help.
 //  • Tapping the front chisel of a lane moves it into a free slot.
 //  • Every tick, each chisel in a slot chips one exposed pixel of its own
 //    colour, if there is one, and counts down. At zero it's done and its slot
@@ -11,9 +12,9 @@
 //  • The level is cleared when every pixel is gone. You are STUCK when every
 //    slot is full and none of those chisels can reach a pixel of its colour.
 //
-// Which pixel a chisel takes: the shallowest one (fewest pixels between it
-// and the outside at the start of the level), then the one nearest the pixel
-// it took last, so it carves from the outside in, in one continuous stroke.
+// Which pixel a chisel takes: the shallowest one (fewest pixels below it in
+// its column at the start of the level), then the one nearest the pixel it
+// took last, so it carves from the bottom up in one continuous stroke.
 // The rule is deterministic, which is what lets the generator prove every
 // level can be cleared.
 
@@ -69,23 +70,17 @@ export class Sim {
     this.ticks = 0;
     this.deployed = 0;
 
-    this.outside = new Uint8Array(n);
     this.exposed = new Uint8Array(n);
     this.exp = Array.from({ length: this.colors }, () => []);
     this.expPos = new Int32Array(n).fill(-1);
-    // Flood the frame of empty cells around the picture.
-    const frame = [];
-    for (let p = 0; p < n; p++) {
-      const x = p % this.pw, y = (p / this.pw) | 0;
-      if (x === 0 || y === 0 || x === this.pw - 1 || y === h + 1) frame.push(p);
-    }
-    this.flood(frame);
+    // The line of fire starts at the bottom of every column.
+    for (let x = 0; x < w; x++) this.exposeAbove(x, h);
   }
 
   clone() {
     const s = new Sim();
     for (const k of ['w', 'h', 'pw', 'n', 'colors', 'total', 'remaining', 'slotCount', 'ticks', 'deployed', 'depth', 'chColor', 'chCount', 'lanes']) s[k] = this[k];
-    for (const k of ['cell', 'chLeft', 'chLast', 'laneHead', 'slots', 'outside', 'exposed', 'expPos']) s[k] = this[k].slice();
+    for (const k of ['cell', 'chLeft', 'chLast', 'laneHead', 'slots', 'exposed', 'expPos']) s[k] = this[k].slice();
     s.exp = this.exp.map((a) => a.slice());
     return s;
   }
@@ -101,27 +96,19 @@ export class Sim {
     return (y + 1) * this.pw + x + 1;
   }
 
-  /** Mark `seeds` (empty cells) as outside and spread through empty cells. */
-  flood(seeds) {
-    const { pw, n, cell, outside } = this;
-    const stack = [];
-    for (const p of seeds) {
-      if (!outside[p]) { outside[p] = 1; stack.push(p); }
-    }
-    while (stack.length) {
-      const p = stack.pop();
-      for (const q of [p - 1, p + 1, p - pw, p + pw]) {
-        if (q < 0 || q >= n || outside[q]) continue;
-        if (cell[q] < 0) {
-          outside[q] = 1;
-          stack.push(q);
-        } else if (!this.exposed[q]) {
-          this.exposed[q] = 1;
-          const list = this.exp[cell[q]];
-          this.expPos[q] = list.length;
-          list.push(q);
-        }
+  /** Expose the lowest pixel standing in column x above row y (if any). */
+  exposeAbove(x, y) {
+    for (let yy = y - 1; yy >= 0; yy--) {
+      const q = this.index(x, yy);
+      const c = this.cell[q];
+      if (c < 0) continue;
+      if (!this.exposed[q]) {
+        this.exposed[q] = 1;
+        const list = this.exp[c];
+        this.expPos[q] = list.length;
+        list.push(q);
       }
+      return;
     }
   }
 
@@ -136,7 +123,8 @@ export class Sim {
     this.expPos[p] = -1;
     this.cell[p] = -1;
     this.remaining--;
-    this.flood([p]);
+    const { x, y } = this.xy(p);
+    this.exposeAbove(x, y);
   }
 
   // ── Slots and lanes ───────────────────────────────────────────────────────
