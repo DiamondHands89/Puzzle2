@@ -1,6 +1,6 @@
 # Privacy Policy: Chroma Chisel
 
-*Template. Replace the bracketed fields, have it reviewed, and host it at a public URL. Then set `APP.privacyPolicyUrl` in `src/config.js` and add the URL to both store listings.*
+*Template. Replace the bracketed fields, have it reviewed, and host it at a public URL. Then set `APP.privacyPolicyUrl` in `js/config.js` and add the URL to both store listings.*
 
 **Effective date:** [DATE]
 **Developer:** [YOUR STUDIO NAME], [CONTACT EMAIL]

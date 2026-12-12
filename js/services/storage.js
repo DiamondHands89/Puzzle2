@@ -3,8 +3,7 @@
 // which the OS will not evict under storage pressure the way it may evict
 // WebView storage.
 
-import { Capacitor } from '@capacitor/core';
-import { Preferences } from '@capacitor/preferences';
+import { Capacitor, Preferences } from './native.js';
 import { ECONOMY } from '../config.js';
 import { getStars, setStars, totalStars } from '../core/progress.js';
 

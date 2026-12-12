@@ -1,5 +1,6 @@
 node_modules/
 dist/
+www/
 .DS_Store
 *.log
 # Native projects are generated with `npx cap add ios|android`.

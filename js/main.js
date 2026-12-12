@@ -1,10 +1,7 @@
 // Chroma Chisel — game controller: screens, game flow, economy and ad placements.
+// Plain ES modules: open index.html from any static web server, no build step.
 
-import { Capacitor } from '@capacitor/core';
-import { App } from '@capacitor/app';
-import { StatusBar, Style } from '@capacitor/status-bar';
-import { SplashScreen } from '@capacitor/splash-screen';
-
+import { Capacitor, App, StatusBar, Style, SplashScreen, DEV } from './services/native.js';
 import { Sim } from './core/sim.js';
 import { buildLevel, pictureFor } from './core/generator.js';
 import { findHint } from './core/solver.js';
@@ -856,7 +853,7 @@ function bindUi() {
 boot();
 
 // Dev-only hook for automated play-testing (stripped from production builds).
-if (import.meta.env?.DEV) {
+if (DEV) {
   window.__chisel = {
     get level() { return level; }, get sim() { return sim; }, stage, Save, ads,
     startLevel, handleLane, refreshHud, refreshHome, refreshCoins, refreshHintCount, openGallery, showScreen,

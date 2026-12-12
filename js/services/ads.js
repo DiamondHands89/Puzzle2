@@ -10,16 +10,7 @@
 // resentment because they are opt-in), so every "stuck" or "reward" moment in
 // the game offers one. Interstitials are kept polite to protect retention.
 
-import { Capacitor } from '@capacitor/core';
-import {
-  AdMob,
-  BannerAdPosition,
-  BannerAdSize,
-  BannerAdPluginEvents,
-  RewardAdPluginEvents,
-  InterstitialAdPluginEvents,
-  AdmobConsentStatus,
-} from '@capacitor-community/admob';
+import { Capacitor, AdMob, BannerAdPosition, BannerAdSize, BannerAdPluginEvents, RewardAdPluginEvents, InterstitialAdPluginEvents, AdmobConsentStatus } from './native.js';
 import { AD_UNITS, AD_RULES, USE_TEST_ADS } from '../config.js';
 import { Analytics } from './analytics.js';
 

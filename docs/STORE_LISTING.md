@@ -30,7 +30,7 @@
 
 - **Primary:** Games › Puzzle. **Secondary:** Games › Casual.
 - **Age rating:** 4+ (iOS) / Everyone (IARC). No violence, no user content, no gambling. Answer "Yes" to *contains ads*.
-- **Target audience (Play):** 13+. Choosing under-13 triggers Families policy and limits ad networks. If you target children, set `tagForChildDirectedTreatment` in `src/services/ads.js`.
+- **Target audience (Play):** 13+. Choosing under-13 triggers Families policy and limits ad networks. If you target children, set `tagForChildDirectedTreatment` in `js/services/ads.js`.
 
 ## Data safety (Play) / App Privacy (iOS)
 

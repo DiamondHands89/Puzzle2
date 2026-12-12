@@ -1,6 +1,6 @@
 # Chroma Chisel: Pixel Art Puzzle
 
-A relaxing pixel-art colouring puzzle for **iOS and Android**, built with web tech and shipped natively through [Capacitor](https://capacitorjs.com). The second puzzle game from Diamond Hands Development, after [Lumina](https://github.com/DiamondHands89/Puzzle1). Monetised with **AdMob** (banner, interstitial, rewarded) and a **Remove Ads** in-app purchase, and listed on the **Diamond Hub**.
+A relaxing pixel-art colouring puzzle for the **web, iOS and Android**. It's plain HTML, CSS and JavaScript with **no build step**: open `index.html` from any web server (GitHub Pages included) and it runs. The phone apps wrap the same files with [Capacitor](https://capacitorjs.com). The second puzzle game from Diamond Hands Development, after [Lumina](https://github.com/DiamondHands89/Puzzle1). Monetised with **AdMob** (banner, interstitial, rewarded) and a **Remove Ads** in-app purchase, and listed on the **Diamond Hub**.
 
 <p align="center">
   <img src="store/screenshots/iphone-6.7/1-home.png" width="180" />
@@ -24,9 +24,9 @@ The shelf always shows at least one padlocked socket, so the extra-slot offer is
 ### Levels
 
 - **Endless and fair.** Levels come in collections of 10: six hand-drawn pictures, three generated patterns and a mandala "masterpiece" boss. Six themed collections (Sweet Treats, Garden, Ocean, Critters, Cosmos, Treasure) then come round again as mirror images at higher resolution ("Sweet Treats II", …). Level *N* is the same for every player.
-- **Every level is proven clearable.** The generator (`src/core/generator.js`) rasterises the picture, works out how deep every pixel sits, cuts each colour into chisels and deals them into lanes, then simulates a full playthrough before the level is ever shown. Tests check levels 1–300 plus a sample out to 6,000.
-- **Difficulty** (`src/core/difficulty.js`) rises slowly. Pictures grow from 12×12 to 30×30, lanes go from 2 to 4, and the lanes stray further from the order the picture peels in. The number of **open slots** is chosen by simulating a careless player: the fewest slots that still let that player clear the level about as often as the level's target. Early levels are generous (3 open slots, rarely stuck). From level 16 some levels open only 2, and every 10th is a tougher masterpiece.
-- **Art** is drawn from shapes on a 100×100 canvas (`src/core/art.js`, `src/core/patterns.js`) and rasterised at whatever resolution the level needs, so the same strawberry works at 12×12 and 28×28.
+- **Every level is proven clearable.** The generator (`js/core/generator.js`) rasterises the picture, works out how deep every pixel sits, cuts each colour into chisels and deals them into lanes, then simulates a full playthrough before the level is ever shown. Tests check levels 1–300 plus a sample out to 6,000.
+- **Difficulty** (`js/core/difficulty.js`) rises slowly. Pictures grow from 12×12 to 30×30, lanes go from 2 to 4, and the lanes stray further from the order the picture peels in. The number of **open slots** is chosen by simulating a careless player: the fewest slots that still let that player clear the level about as often as the level's target. Early levels are generous (3 open slots, rarely stuck). From level 16 some levels open only 2, and every 10th is a tougher masterpiece.
+- **Art** is drawn from shapes on a 100×100 canvas (`js/core/art.js`, `js/core/patterns.js`) and rasterised at whatever resolution the level needs, so the same strawberry works at 12×12 and 28×28.
 
 ### Look and feel
 
@@ -50,13 +50,18 @@ Stars per level, a **gallery** of every finished artwork (with silhouettes of wh
 | Between levels | **Interstitial** | Level 6+, at most every 3 levels and every 75s, with a 45s grace period after a rewarded ad |
 | Remove Ads | **IAP** (non-consumable) | Home and settings |
 
-Everything is tuned in **`src/config.js`**. See [`docs/MONETIZATION.md`](docs/MONETIZATION.md) for the reasoning and post-launch tuning tips. GDPR/US-state consent (Google UMP) and iOS App Tracking Transparency are handled in `src/services/ads.js`.
+Everything is tuned in **`js/config.js`**. See [`docs/MONETIZATION.md`](docs/MONETIZATION.md) for the reasoning and post-launch tuning tips. GDPR/US-state consent (Google UMP) and iOS App Tracking Transparency are handled in `js/services/ads.js`.
 
 ## Project layout
 
 ```
-src/
-  core/         pure game logic (unit-tested, no DOM)
+index.html        the game page (open it from any static web server)
+css/styles.css    all styling
+assets/icon.svg   app icon / favicon
+js/               plain ES modules, loaded straight by the browser
+  main.js           screens and game flow
+  config.js       ★ ad unit IDs, ad frequency, economy, IAP ids, game speed
+  core/           pure game logic (unit-tested, no DOM)
     sim.js          the game: exposure from the outside, slots, lanes, ticks, stuck
     generator.js    picture → chisels → lanes, proven clearable by simulation
     solver.js       automatic players: the plan, a no-plan player, a careless one, hints
@@ -67,39 +72,32 @@ src/
     palette.js      the 14 game colours (+ colour-blind symbols)
     progress.js     compact per-level star storage
     rng.js          seeded RNG
-  render/
-    stage.js        canvas renderer: frame, pixels, slots, lanes, particles
-    thumb.js        gallery / win-screen paintings
-    ambient.js      animated background
-  services/         ads, IAP, save game, sound, haptics, analytics
-  config.js       ★ ad unit IDs, ad frequency, economy, IAP ids, game speed
-  main.js         screens and game flow
-scripts/          icon/splash/feature-graphic renderer, store screenshots
+  render/         canvas renderer, gallery thumbnails, animated background
+  services/       ads, IAP, save game, sound, haptics, analytics
+    native.js       bridge to the phone: Capacitor plugins in the apps, no-ops on the web
+android/          native Android project (Capacitor)
+scripts/          copy-web (fills www/ for Capacitor), icon renderer, store screenshots
 resources/        source art for `capacitor-assets`
 store/            store screenshots
 docs/             monetisation, store listing, privacy policy template
 ```
 
+There is no bundler and no npm import in the game code. Inside the apps, Capacitor injects `window.Capacitor` with every installed plugin under `Capacitor.Plugins`. `js/services/native.js` picks them up from there, and in a normal browser hands back no-ops instead. Keep imports relative (`./x.js`).
+
 ## Develop
 
 ```bash
-npm install
-npm run dev        # http://localhost:5173 (simulated, clearly labelled ads)
-npm test           # engine, generator, solver and hint tests over 300+ levels
-npm run build      # production web bundle → dist/
+npm start          # http://localhost:5173 (any static server works; simulated, clearly labelled ads)
+npm test           # engine, generator, solver and hint tests over 300+ levels (needs Node 20+)
 ```
+
+Opening `index.html` by double-clicking won't work: browsers block JavaScript modules on `file://` pages. Use a web server, like every other web game.
 
 ## Play on the web (GitHub Pages)
 
-The game runs straight from the source files, with no build step, so GitHub Pages can serve the repo as it is:
-
 **Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `(root)`.**
 
-The site lives at `https://diamondhands89.github.io/Puzzle2/`, which is the address the Diamond Hub links to.
-
-How that works: `index.html` uses relative paths, and an import map points the `@capacitor/...` imports at small web stand-ins in `src/web/capacitor-shim.js`. Vite builds (`npm run build`, and the native apps) ignore the import map and bundle the real plugins. Keep new imports relative (`./x.js`), and add any new npm package to the import map or the raw site will break.
-
-On the web, ads are simulated and clearly labelled, and purchases are simulated too. `.github/workflows/ci.yml` runs the tests and a production build on every push.
+That's all: GitHub serves the files as they are. The site lives at `https://diamondhands89.github.io/Puzzle2/`, which is the address the Diamond Hub links to. On the web, ads and purchases are simulated and clearly labelled. `.github/workflows/ci.yml` runs the tests on every push.
 
 ## Ship to the stores
 
@@ -114,11 +112,14 @@ On the web, ads are simulated and clearly labelled, and purchases are simulated 
 
 The current app id is the placeholder **`com.yourstudio.chromachisel`**. It can't be changed after you publish, so set your own before the first upload. Change it in `capacitor.config.json` (`appId`), and in `android/app/build.gradle` (`namespace` and `applicationId`). Then move `android/app/src/main/java/com/yourstudio/chromachisel/MainActivity.java` to the matching package path and update its `package` line.
 
-Every time you change web code, sync it into the native project:
+Every time you change the game, sync it into the native project:
 
 ```bash
-npm run sync               # vite build + copy into android/ (and ios/)
+npm install                # once: the Capacitor CLI and the native plugins
+npm run sync               # copy the game into www/, then into android/ (and ios/)
 ```
+
+Nothing is compiled: `scripts/copy-web.mjs` just copies `index.html`, `css/`, `js/` and `assets/` into `www/`, the folder Capacitor packs into the apps.
 
 To build from the command line, you need JDK 21 and the Android SDK (`ANDROID_HOME`, or `sdk.dir` in `android/local.properties`):
 
@@ -132,14 +133,14 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 For signed release builds, copy `android/keystore.properties.example` to `android/keystore.properties`. The comments in that file explain how to create the key. The properties file and `*.jks` keys are git-ignored. Use **Play App Signing** so that losing your upload key isn't fatal.
 
-**iOS** (needs a Mac with Xcode): run `npx cap add ios && npm run assets`, then follow step 2.
+**iOS** (needs a Mac with Xcode): run `npm run cap:add && npm run assets`, then follow step 2.
 
 To regenerate icons and splash screens after changing the art, run `npm run assets`.
 
 ### 2. AdMob
 
 1. Create the app twice (iOS and Android) at [apps.admob.com](https://apps.admob.com), with one Banner, one Interstitial and one Rewarded unit each.
-2. Paste the unit IDs into `PRODUCTION_UNITS` in `src/config.js` and set `USE_TEST_ADS = false` for release builds. Never click your own live ads; use test devices.
+2. Paste the unit IDs into `PRODUCTION_UNITS` in `js/config.js` and set `USE_TEST_ADS = false` for release builds. Never click your own live ads; use test devices.
 3. **Android:** the manifest is already wired up. Give release builds your AdMob **app** ID (the one with `~`) in one of these ways:
    - `./gradlew bundleRelease -PADMOB_APP_ID=ca-app-pub-…~…`
    - add `ADMOB_APP_ID=ca-app-pub-…~…` to `android/gradle.properties` or `~/.gradle/gradle.properties`
@@ -154,7 +155,7 @@ To regenerate icons and splash screens after changing the art, run `npm run asse
    ```
    Also add Google's `SKAdNetworkItems` list ([current list](https://developers.google.com/admob/ios/privacy/strategies)).
 5. In AdMob → *Privacy & messaging*, create a **GDPR** message and a **US states** message. The app shows them automatically through UMP.
-6. Upload `public/app-ads.txt` (with your publisher id) to the root of the developer website listed in your store pages.
+6. Upload `app-ads.txt` (with your publisher id) to the root of the developer website listed in your store pages.
 
 ### 3. Remove Ads IAP
 
@@ -162,7 +163,7 @@ To regenerate icons and splash screens after changing the art, run `npm run asse
 npm i cordova-plugin-purchase && npx cap sync
 ```
 
-Create a **non-consumable** product `chisel_remove_ads` in App Store Connect and Play Console (and, optionally, consumables `chisel_coins_small` / `chisel_coins_large`). If you use different ids, change them in `src/config.js`. Without the plugin installed, the buttons say the store is unavailable instead of crashing.
+Create a **non-consumable** product `chisel_remove_ads` in App Store Connect and Play Console (and, optionally, consumables `chisel_coins_small` / `chisel_coins_large`). If you use different ids, change them in `js/config.js`. Without the plugin installed, the buttons say the store is unavailable instead of crashing.
 
 ### 4. Build and submit
 
@@ -171,7 +172,7 @@ npm run android    # opens Android Studio (or use ./gradlew bundleRelease, above
 npm run ios        # opens Xcode → Product → Archive → Distribute
 ```
 
-Store copy, keywords, age-rating answers and data-safety answers are in [`docs/STORE_LISTING.md`](docs/STORE_LISTING.md). A privacy policy template, which both stores require for apps with ads, is in [`docs/PRIVACY_POLICY.md`](docs/PRIVACY_POLICY.md). Screenshots are in `store/screenshots/`. Regenerate them with `npm run dev` and then `npm run screenshots`.
+Store copy, keywords, age-rating answers and data-safety answers are in [`docs/STORE_LISTING.md`](docs/STORE_LISTING.md). A privacy policy template, which both stores require for apps with ads, is in [`docs/PRIVACY_POLICY.md`](docs/PRIVACY_POLICY.md). Screenshots are in `store/screenshots/`. Regenerate them with `npm start` and then `npm run screenshots`.
 
 ## Diamond Hub
 
@@ -179,4 +180,4 @@ Chroma Chisel is listed in the Gaming section of the [Diamond Hub](https://githu
 
 ## Regenerating art
 
-`npm run assets` renders `public/icon.svg` into `resources/*.png` and runs `capacitor-assets`. It needs Playwright (`npm i -D playwright && npx playwright install chromium`).
+`npm run assets` renders `assets/icon.svg` into `resources/*.png` and runs `capacitor-assets`. It needs Playwright (`npm i -D playwright && npx playwright install chromium`).

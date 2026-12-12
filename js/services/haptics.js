@@ -1,5 +1,6 @@
-import { Capacitor } from '@capacitor/core';
-import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
+// Light taps and buzzes: Capacitor Haptics in the apps, navigator.vibrate on the web.
+
+import { Capacitor, Haptics, ImpactStyle, NotificationType } from './native.js';
 
 const native = Capacitor.isNativePlatform();
 

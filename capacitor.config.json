@@ -1,7 +1,7 @@
 {
   "appId": "com.yourstudio.chromachisel",
   "appName": "Chroma Chisel",
-  "webDir": "dist",
+  "webDir": "www",
   "backgroundColor": "#1a0f2e",
   "ios": {
     "contentInset": "never",

@@ -6,7 +6,7 @@
 // buttons report "unavailable" instead of failing. The browser preview
 // simulates purchases so the flow can be tested end to end.
 
-import { Capacitor } from '@capacitor/core';
+import { Capacitor } from './native.js';
 import { IAP } from '../config.js';
 import { Analytics } from './analytics.js';
 

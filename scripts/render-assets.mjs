@@ -21,7 +21,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'resources');
 mkdirSync(out, { recursive: true });
 
-const iconSvg = readFileSync(join(root, 'public/icon.svg'), 'utf8');
+const iconSvg = readFileSync(join(root, 'assets/icon.svg'), 'utf8');
 const inner = iconSvg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 const withoutBg = inner.replace(/<rect width="1024" height="1024" fill="url\(#bg\)"\/>/, '');
 

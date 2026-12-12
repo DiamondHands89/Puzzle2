@@ -16,7 +16,7 @@ Players can also tap a padlock mid-level to open a slot before they're stuck, wi
 
 Why this converts: the player is mid-picture, can see the next colour they need, and one slot is visibly locked right next to their full ones. Loss aversion at its strongest, with a single clear ask.
 
-How often it happens is set per level by the generator (`src/core/generator.js`): it simulates a careless player (`runCasual` in `src/core/solver.js`) and opens the fewest slots that let that player clear the level about as often as `target` in `src/core/difficulty.js` asks. Early levels are generous (85–100%). The target eases down to about 45% far in, and boss levels are 20 points lower. A planning player does much better than the careless one, so real fail rates sit well below these numbers.
+How often it happens is set per level by the generator (`js/core/generator.js`): it simulates a careless player (`runCasual` in `js/core/solver.js`) and opens the fewest slots that let that player clear the level about as often as `target` in `js/core/difficulty.js` asks. Early levels are generous (85–100%). The target eases down to about 45% far in, and boss levels are 20 points lower. A planning player does much better than the careless one, so real fail rates sit well below these numbers.
 
 ## Other rewarded moments
 
@@ -38,7 +38,7 @@ Coins come from clears (more for 3★ and for boss levels), the 7-day daily gift
 
 ## Interstitials (capped)
 
-`AD_RULES` in `src/config.js`:
+`AD_RULES` in `js/config.js`:
 
 - none before level 6, so new players get hooked first (this protects D1 retention)
 - at most one every 3 completed levels **and** every 75 seconds
@@ -55,7 +55,7 @@ A non-consumable (`chisel_remove_ads`) that removes banners and interstitials. R
 
 ## After launch: what to tune
 
-Analytics hooks fire for `level_start`, `level_complete`, `level_stuck`, `level_restart`, `level_skip`, `slot_unlocked`, `slot_bought`, `hint_used`, `ad_*` and `iap_*` (`src/services/analytics.js`). Connect them to Firebase or GameAnalytics and watch:
+Analytics hooks fire for `level_start`, `level_complete`, `level_stuck`, `level_restart`, `level_skip`, `slot_unlocked`, `slot_bought`, `hint_used`, `ad_*` and `iap_*` (`js/services/analytics.js`). Connect them to Firebase or GameAnalytics and watch:
 
 1. **Stuck rate per level** (`level_stuck` / `level_start`). If players quit after getting stuck, raise `target` in `difficulty.js`. If they rarely get stuck, lower it.
 2. **Rescue take-up** (`slot_unlocked` / `level_stuck`). Aim for 30%+. If it's lower, make the stuck sheet more tempting (cheaper first coin unlock, a clearer progress line).

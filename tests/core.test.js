@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Sim } from '../src/core/sim.js';
-import { buildLevel, peelDepth, pictureFor } from '../src/core/generator.js';
-import { runOrder, findHint, runCasual } from '../src/core/solver.js';
-import { levelConfig, pieceFor, collectionFor, shelfSize, starsFor, coinsFor } from '../src/core/difficulty.js';
-import { ART, COLLECTIONS } from '../src/core/art.js';
-import { COLORS } from '../src/core/palette.js';
-import { mulberry32 } from '../src/core/rng.js';
+import { Sim } from '../js/core/sim.js';
+import { buildLevel, peelDepth, pictureFor } from '../js/core/generator.js';
+import { runOrder, findHint, runCasual } from '../js/core/solver.js';
+import { levelConfig, pieceFor, collectionFor, shelfSize, starsFor, coinsFor } from '../js/core/difficulty.js';
+import { ART, COLLECTIONS } from '../js/core/art.js';
+import { COLORS } from '../js/core/palette.js';
+import { mulberry32 } from '../js/core/rng.js';
 
 // A 5×5 ring of colour 0 around a centre pixel of colour 1, with an empty
 // pocket between them: the centre is sealed in until the ring is broken.

@@ -1,5 +1,5 @@
 // Captures App Store / Play Store screenshots from the running dev server.
-//   npm run dev          (in one terminal)
+//   npm start            (in one terminal: a static server on :5173)
 //   npm run screenshots  (in another)
 // Output: store/screenshots/<device>/*.png
 //   iphone-6.7  → 1290×2796 (required size for current App Store listings)
@@ -58,7 +58,7 @@ for (const [name, opts] of Object.entries(DEVICES)) {
     } else {
       await page.evaluate(async ([L, f]) => {
         const C = window.__chisel;
-        const { isDeployed } = await import('/src/core/solver.js');
+        const { isDeployed } = await import('./js/core/solver.js');
         if (f === 1) C.Save.data.level = L; // a first clear, so the win sheet shows its coins
         C.startLevel(L, 'home');
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
