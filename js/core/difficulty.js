@@ -7,7 +7,7 @@
 // at a higher resolution with tougher chisel lanes.
 //
 // Difficulty knobs, all rising slowly and levelling off:
-//   res     picture resolution (10×10 at level 1, ~30×30 far in)
+//   res     picture resolution (24×24 at level 1, ~40×40 far in; never under 240 pixels)
 //   lanes   queues of chisels to choose from (2 → 3 → 4)
 //   chunk   how many pixels one chisel clears (bigger spans more depth)
 //   jitter  how far the lanes stray from the order the picture peels in
@@ -76,9 +76,9 @@ export function pieceFor(level) {
 }
 
 /** Resolution ladder: [first level, res]. */
+// Every picture is hundreds of pixels: ~250 on level 1, 500–900 later on.
 const RES = [
-  [1, 12], [4, 13], [7, 14], [11, 15], [21, 16], [41, 17], [61, 18], [91, 19],
-  [131, 20], [181, 21], [251, 22], [351, 23], [501, 24],
+  [1, 24], [4, 26], [11, 28], [31, 30], [61, 32], [121, 34], [251, 36], [501, 38],
 ];
 
 const smooth = (level, from, to, span) => from + (to - from) * (1 - Math.exp(-Math.max(0, level - 1) / span));
@@ -88,8 +88,8 @@ export function levelConfig(level) {
   const boss = piece.kind === 'boss';
   let res = 10;
   for (const [L, r] of RES) if (level >= L) res = r;
-  if (level > 500) res = Math.min(30, 24 + Math.floor((level - 500) / 300));
-  if (boss) res = Math.min(32, res + 4);
+  if (level > 500) res = Math.min(42, 38 + Math.floor((level - 500) / 500));
+  if (boss) res = Math.min(44, res + 4);
 
   const lanes = level <= 3 ? 2 : level <= 30 ? 3 : 4;
   const cmin = Math.round(1.4 * (4 + Math.floor(res / 4)));

@@ -151,11 +151,11 @@ test('collections, pieces and rewards', () => {
   assert.equal(coinsFor(5, 0), 0);
 });
 
-test('casual player sometimes needs the rescue on later levels', () => {
+test('careless play usually needs the rescue on later levels', () => {
   let fails = 0, runs = 0;
   for (let L = 16; L <= 120; L += 4) {
     const lv = buildLevel(L);
     for (let k = 0; k < 6; k++, runs++) if (!runCasual(new Sim(lv), mulberry32(L * 31 + k), { focus: 0.5, patience: 0.1 })) fails++;
   }
-  assert.ok(fails > 0 && fails < runs * 0.6, `${fails}/${runs} careless runs failed`);
+  assert.ok(fails > runs * 0.3 && fails < runs * 0.9, `${fails}/${runs} careless runs failed: careless play should usually need the rescue, but not always`);
 });

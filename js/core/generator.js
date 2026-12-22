@@ -28,7 +28,16 @@ import { runOrder, runCasual } from './solver.js';
 const artCache = new Map();
 
 /** The picture for `level`: { name, w, h, keys } (keys: colour key or null). */
+/** Fewest pixels a picture may have: narrow art is drawn bigger to reach it. */
+export const MIN_PIXELS = 240;
+
 export function pictureFor(level, res = levelConfig(level).res) {
+  let pic = paint(level, res);
+  for (let r = res + 2; r <= res + 16 && pic.keys.reduce((n, k) => n + (k != null), 0) < MIN_PIXELS; r += 2) pic = paint(level, r);
+  return pic;
+}
+
+function paint(level, res) {
   const key = `${level}:${res}`;
   if (artCache.has(key)) return artCache.get(key);
   const piece = pieceFor(level);
@@ -111,17 +120,18 @@ export function buildLevel(level) {
   for (let i = 0; i < w * h; i++) cells[i] = pic.keys[i] == null ? -1 : keys.indexOf(pic.keys[i]);
   const depth = peelDepth(w, h, cells);
 
-  for (let attempt = 0; attempt < 6; attempt++) {
+  const ATTEMPTS = 10;
+  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
     const rnd = mulberry32(hashSeed('level', level, attempt));
-    const shrink = Math.pow(0.8, attempt);
-    const last = attempt === 5;
+    const shrink = Math.pow(0.85, attempt);
+    const last = attempt === ATTEMPTS - 1;
     const params = {
       cmin: Math.max(2, Math.round(cfg.cmin * shrink)),
       cmax: Math.max(3, Math.round(cfg.cmax * shrink)),
       split: last,
     };
     const chisels = makeChisels(w, h, cells, depth, keys.length, params, rnd);
-    const jitter = last ? 0 : cfg.jitter * shrink;
+    const jitter = last || attempt >= 3 ? 0 : cfg.jitter * shrink;
     for (const ch of chisels) ch.key = ch.start + jitter * rnd() + ch.end * 0.001;
     const ordered = chisels.slice().sort((a, b) => a.key - b.key);
     const lanes = dealLanes(ordered, cfg.lanes, rnd);
