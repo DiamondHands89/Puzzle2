@@ -91,6 +91,8 @@ npm start          # http://localhost:5173 (any static server works; simulated, 
 npm test           # engine, generator, solver and hint tests over 300+ levels (needs Node 20+)
 ```
 
+**Before committing a change to the game, run `npm run stamp`.** It writes a new version onto every file `index.html` loads, so players get the update as soon as GitHub Pages publishes it, instead of old files from their browser's cache. It only edits `index.html`; nothing is built.
+
 Opening `index.html` by double-clicking won't work: browsers block JavaScript modules on `file://` pages. Use a web server, like every other web game.
 
 ## Play on the web (GitHub Pages)

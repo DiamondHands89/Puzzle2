@@ -85,4 +85,4 @@ export const APP = {
 };
 
 // Speed of play: one chip per running chisel every TICK_MS.
-export const TICK_MS = 85;
+export const TICK_MS = 180;

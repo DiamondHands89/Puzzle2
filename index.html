@@ -9,7 +9,35 @@
     <meta name="description" content="Chroma Chisel: chip pixel art away from the bottom up. Pick the right chisels, keep your slots free, and fill your gallery." />
     <title>Chroma Chisel</title>
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="importmap" id="versions">
+      {
+        "imports": {
+          "./js/config.js": "./js/config.js?v=202612222224",
+          "./js/core/art.js": "./js/core/art.js?v=202612222224",
+          "./js/core/difficulty.js": "./js/core/difficulty.js?v=202612222224",
+          "./js/core/generator.js": "./js/core/generator.js?v=202612222224",
+          "./js/core/palette.js": "./js/core/palette.js?v=202612222224",
+          "./js/core/patterns.js": "./js/core/patterns.js?v=202612222224",
+          "./js/core/progress.js": "./js/core/progress.js?v=202612222224",
+          "./js/core/raster.js": "./js/core/raster.js?v=202612222224",
+          "./js/core/rng.js": "./js/core/rng.js?v=202612222224",
+          "./js/core/sim.js": "./js/core/sim.js?v=202612222224",
+          "./js/core/solver.js": "./js/core/solver.js?v=202612222224",
+          "./js/main.js": "./js/main.js?v=202612222224",
+          "./js/render/ambient.js": "./js/render/ambient.js?v=202612222224",
+          "./js/render/stage.js": "./js/render/stage.js?v=202612222224",
+          "./js/render/thumb.js": "./js/render/thumb.js?v=202612222224",
+          "./js/services/ads.js": "./js/services/ads.js?v=202612222224",
+          "./js/services/analytics.js": "./js/services/analytics.js?v=202612222224",
+          "./js/services/audio.js": "./js/services/audio.js?v=202612222224",
+          "./js/services/haptics.js": "./js/services/haptics.js?v=202612222224",
+          "./js/services/iap.js": "./js/services/iap.js?v=202612222224",
+          "./js/services/native.js": "./js/services/native.js?v=202612222224",
+          "./js/services/storage.js": "./js/services/storage.js?v=202612222224"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./css/styles.css?v=202612222224" />
   </head>
   <body>
     <canvas id="ambient" aria-hidden="true"></canvas>
@@ -245,6 +273,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/main.js?v=202612222224"></script>
   </body>
 </html>
